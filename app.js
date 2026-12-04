@@ -472,22 +472,3 @@ window.addEventListener('beforeunload', (event) => {
         return event.returnValue;
     }
 });
-
-// --- Global Clean-up: Close All Rooms Across the Platform ---
-document.getElementById('btn-close-all-rooms').addEventListener('click', async () => {
-    if (confirm("⚠️ WARNING: Are you sure you want to delete ALL open rooms across the database? This will disconnect every active player on the platform.")) {
-        try {
-            // Reference targeting the entire 'rooms' node
-            const allRoomsRef = ref(db, 'rooms');
-            
-            // Wipe the node clean
-            await remove(allRoomsRef);
-            
-            alert("All open rooms have been cleared successfully.");
-            window.location.search = ""; // Redirect the host back to the main screen
-        } catch (error) {
-            console.error("Error wiping all rooms:", error);
-            alert("Failed to close all rooms. Check your Firebase security rules console permissions.");
-        }
-    }
-});
