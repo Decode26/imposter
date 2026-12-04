@@ -6,3 +6,5 @@ Host and Players can reveal their secret word by pressing 'Hold to Reveal' butto
 The Host can click on 'Back to Lobby' when game is over and the imposters are shown in a pop up message. All Players are taken back to the Lobby.
 The imposter can once again play the game by clicking on 'Start Game'. This will issue a fresh secret word to Players.
 In the Lobby, the Host can 'Remove' Players or 'Close Room'
+Additionally, an Admin page also closes all open rooms.
+This app is a Progressive Web App (PWA)
