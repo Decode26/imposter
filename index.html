@@ -1,12 +1,15 @@
 <!DOCTYPE html>
 <html lang="en">
 <head>
- <meta charset="UTF-8">
- <meta name="viewport" content="width=device-width, initial-scale=1.0">
- <title>Imposter Web Game</title>
- <!-- Favicon is coded into HTML. Alternate method is to create a .ico file -->
- <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕵️‍♂️</text></svg>">
- <link rel="stylesheet" href="style.css">
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>Imposter Web Game</title>
+    <!-- Favicon is coded into HTML. Alternate method is to create a .ico file -->
+    <link rel="icon" href="data:image/svg+xml,<svg xmlns=%22http://www.w3.org/2000/svg%22 viewBox=%220 0 100 100%22><text y=%22.9em%22 font-size=%2290%22>🕵️‍♂️</text></svg>">
+    <link rel="stylesheet" href="style.css">
+    <link rel="manifest" href="manifest.json">
+    <meta name="theme-color" content="#121214">
+    <link rel="apple-touch-icon" href="./images/icon-192.png">
 </head>
 <body>
  <div id="sound-control-container" style="display: none; position: fixed; top: 20px; right: 20px; z-index: 1000;">
@@ -94,5 +97,16 @@
 </div>
 
  <script type="module" src="app.js"></script>
+
+ <script>
+  if ('serviceWorker' in navigator) {
+    window.addEventListener('load', () => {
+      navigator.serviceWorker.register('./sw.js')
+        .then(reg => console.log('Service Worker registered!'))
+        .catch(err => console.error('Service Worker registration failed:', err));
+    });
+  }
+</script>
+
 </body>
 </html>
