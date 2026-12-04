@@ -7,4 +7,8 @@ The Host can click on 'Back to Lobby' when game is over and the imposters are sh
 The imposter can once again play the game by clicking on 'Start Game'. This will issue a fresh secret word to Players.
 In the Lobby, the Host can 'Remove' Players or 'Close Room'
 Additionally, an Admin page also closes all open rooms.
+
+04/12/2026
 This app is a Progressive Web App (PWA)
+In Android, when the web app is opened, an automatic "Install App' banner or popup prompt will show. Or can be installed from the three dots.
+In iOS, when the web app is opened in Safari. Use the share button and select 'Add to Home Screen'.
