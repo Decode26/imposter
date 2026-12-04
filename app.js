@@ -132,10 +132,29 @@ document.getElementById('btn-toggle-sound').addEventListener('click', () => {
     }
 });
 
+// --- Sanitize Imposter Count Input ---
+const imposterCountInput = document.getElementById('imposter-count');
+if (imposterCountInput) {
+    imposterCountInput.addEventListener('input', (e) => {
+        // Strip everything except digits 0-9
+        e.target.value = e.target.value.replace(/[^0-9]/g, '');
+    });
+
+    // Ensure a valid number is restored if the user leaves the box blank
+    imposterCountInput.addEventListener('blur', (e) => {
+        const val = parseInt(e.target.value, 10);
+        if (isNaN(val) || val < 1) {
+            e.target.value = 1;
+        } else if (val > 10) {
+            e.target.value = 10;
+        }
+    });
+}
 
 // --- Host Node Initialization ---
-document.getElementById('btn-create-room').addEventListener('click', async () => {
-    const imposterCount = parseInt(document.getElementById('imposter-count').value) || 1;
+document.getElementById('btn-create-room')?.addEventListener('click', async () => {
+    const rawCount = parseInt(document.getElementById('imposter-count').value, 10);
+    const imposterCount = (!isNaN(rawCount) && rawCount >= 1) ? rawCount : 1;
     // Capture the checkbox state
     const giveFakeWord = document.getElementById('give-imposter-fake-word').checked;
     
