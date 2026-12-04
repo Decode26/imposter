@@ -158,6 +158,20 @@ document.getElementById('btn-create-room').addEventListener('click', async () =>
 });
 
 // --- Manual Code Entry Entry Point ---
+const roomCodeInput = document.getElementById('room-code-input'); // Match your HTML input ID
+
+roomCodeInput.addEventListener('input', (e) => {
+    // Save cursor position so editing in the middle of a code doesn't jump the cursor to the end
+    const start = e.target.selectionStart;
+    const end = e.target.selectionEnd;
+    
+    // Convert value to uppercase and strip accidental spaces
+    e.target.value = e.target.value.toUpperCase().replace(/\s/g, '');
+    
+    // Restore cursor position
+    e.target.setSelectionRange(start, end);
+});
+
 document.getElementById('btn-submit-code').addEventListener('click', () => {
     const codeInput = document.getElementById('join-room-id').value.trim().toUpperCase();
     if(!codeInput) return;

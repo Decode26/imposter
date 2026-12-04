@@ -138,6 +138,14 @@ button {
     justify-content: space-between;
 }
 
+#join-room-id {
+    text-transform: uppercase;
+}
+
+#join-room-id::placeholder {
+    text-transform: none; /* Keeps "Enter Room Code" in normal title case */
+}
+
 .host-only { display: none; margin-top: 1.5rem; }
 .error-msg { color: var(--danger); font-size: 0.85rem; margin-bottom: 1rem; }
 .status-msg { text-align: center; color: var(--text-muted); margin-top: 1rem; }
